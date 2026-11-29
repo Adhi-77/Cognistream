@@ -30,11 +30,5 @@ image: clickhouse/clickhouse-server:latest
     volumes:
       - clickhouse_data:/var/lib/clickhouse
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
-    restart: unless-stopped
-
-
-    container_name: cognistream-clickhouse
-    ports:
-      - "8123:8123"
-      - "9000:9000"
+    restart: unless-stopped 
     
