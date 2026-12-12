@@ -204,7 +204,6 @@ python -m uvicorn backend.main:app --reload --port 8000
 ### Step 7: Start React Frontend
 
 Open another terminal:
-
 ```bash
 cd frontend
 npm install
@@ -219,6 +218,20 @@ Open the frontend:
 
 From the project root:
 
-```bash
 python -m pytest -v
-```
+
+## Screenshots 
+
+<img width="1280" height="960" alt="WhatsApp Image 2026-12-12 at 3 41 14 PM" src="https://github.com/user-attachments/assets/89679a10-74b5-4f5e-bd25-9776ebf280b0" />
+
+
+<img width="1280" height="960" alt="WhatsApp Image 2026-12-12 at 3 41 14 PM (1)" src="https://github.com/user-attachments/assets/c5381cb6-ae44-4eed-b226-b664d235ca98" />
+
+
+<img width="1280" height="960" alt="WhatsApp Image 2026-12-12 at 3 41 13 PM (1)" src="https://github.com/user-attachments/assets/6aefcb2c-05c2-4db3-bca3-ca0434203f5f" />
+
+<img width="1280" height="960" alt="WhatsApp Image 2026-12-12 at 3 41 13 PM" src="https://github.com/user-attachments/assets/ce55377d-7acc-4b4b-bb4b-7e8f6876a1e2" />
+
+<img width="1280" height="960" alt="WhatsApp Image 2026-12-12 at 3 41 14 PM (2)" src="https://github.com/user-attachments/assets/1575bbaa-9eef-4e35-80e9-b19c020c8eff" />
+
+
