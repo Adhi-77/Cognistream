@@ -1,6 +1,6 @@
 # CogniStream – Developer Flow-State & Cognitive Load Analytics
 
-1. Project Overview
+## 1. Project Overview
 
 CogniStream is a developer activity analytics platform designed to analyze activity patterns across software development tools and provide insights into context switching and workflow interruptions.
 
@@ -8,7 +8,7 @@ The platform collects developer activity events from simulated GitHub, Slack, VS
 
 The project demonstrates how data engineering and analytics can be used to understand developer workflows beyond conventional metrics such as lines of code or tickets completed.
 
-2. Problem Statement
+## 2. Problem Statement
 
 Software developers frequently switch between development tools, communication platforms, and project management systems.
 
@@ -16,7 +16,7 @@ These interruptions can fragment workflows and make it difficult to understand h
 
 CogniStream addresses this challenge by analyzing event activity and platform transitions to provide indicators of context switching and developer workflow patterns.
 
- 3. Project Objectives
+## 3. Project Objectives
 
 - Collect developer activity events from multiple sources.
 - Standardize and clean incoming event data.
@@ -27,7 +27,7 @@ CogniStream addresses this challenge by analyzing event activity and platform tr
 - Build an interactive dashboard for visualizing analytics.
 - Validate data-processing functionality using automated tests.
 
- 4. Technology Stack
+## 4. Technology Stack
 
 | Component | Technology |
 |---|---|
@@ -44,7 +44,7 @@ CogniStream addresses this challenge by analyzing event activity and platform tr
 | Containerization | Docker |
 | Testing | Pytest |
 
- 5. System Architecture
+## 5. System Architecture
 
 The CogniStream pipeline follows this workflow:
 
@@ -56,9 +56,9 @@ The CogniStream pipeline follows this workflow:
 6. **Backend:** FastAPI provides dashboard data through REST API endpoints.
 7. **Frontend:** React and Recharts display KPIs, charts, and developer activity information.
 
- 6. Project Structure
+## 6. Project Structure
 
-text
+```text
 Cognistream/
 │
 ├── dags/
@@ -106,7 +106,7 @@ Cognistream/
 └── README.md
 ```
 
- 7. Analytics and Key Metrics
+## 7. Analytics and Key Metrics
 
 CogniStream provides the following analytical indicators:
 
@@ -118,7 +118,7 @@ CogniStream provides the following analytical indicators:
 - **Rapid Transitions:** Platform transitions occurring within a defined 15-minute interval.
 - **Transition Rate:** Observed transitions relative to the time span of recorded activity.
 
- 8. Sample Project Results
+## 8. Sample Project Results
 
 The current simulated dataset produced the following results:
 
@@ -132,7 +132,7 @@ The current simulated dataset produced the following results:
 
 These results demonstrate the analytics pipeline using the current sample dataset. They should not be interpreted as general conclusions about developer productivity.
 
- 9. API Endpoints
+## 9. API Endpoints
 
 The FastAPI backend provides:
 
@@ -145,38 +145,41 @@ Interactive API documentation is available through:
 
 `http://localhost:8000/docs`
 
- 10. Installation and Setup
+## 10. Installation and Setup
+
+### Prerequisites
 
 - Python 3.12
 - Node.js and npm
 - Docker Desktop
 - Git
 
-Step 1: Clone the Repository
+### Step 1: Clone the Repository
 
-
+```bash
 git clone https://github.com/Adhi-77/Cognistream.git
 cd Cognistream
+```
 
+### Step 2: Create Python Environment
 
-Step 2: Create Python Environment
-
-
+```powershell
 py -3.12 -m venv .venv
-
+```
 
 Activate on Windows PowerShell:
 
-powershell
+```powershell
 .\.venv\Scripts\Activate.ps1
+```
 
+### Step 3: Install Python Dependencies
 
- Step 3: Install Python Dependencies
-
+```bash
 python -m pip install -r requirements.txt
+```
 
-
-Step 4: Configure Environment Variables
+### Step 4: Configure Environment Variables
 
 Create a local `.env` file using `.env.example` as a reference.
 
@@ -184,32 +187,38 @@ Set the ClickHouse connection details for your local environment.
 
 Do not commit `.env` or publish database passwords.
 
-Step 5: Start Docker Services
+### Step 5: Start Docker Services
 
-
+```bash
 docker compose up -d --build
+```
 
-
- Step 6: Start FastAPI Backend
+### Step 6: Start FastAPI Backend
 
 From the project root:
 
+```bash
 python -m uvicorn backend.main:app --reload --port 8000
+```
 
+### Step 7: Start React Frontend
 
-Step 7: Start React Frontend
+Open another terminal:
 
-Open another terminal
-
+```bash
 cd frontend
 npm install
 npm run dev
+```
 
 Open the frontend:
 
-http://localhost:5173
+`http://localhost:5173`
 
-Step 8: Run Automated Tests
+### Step 8: Run Automated Tests
 
 From the project root:
+
+```bash
 python -m pytest -v
+```
