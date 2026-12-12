@@ -227,20 +227,20 @@ python -m pytest -v
 
 ### 1. Airflow Execution
 
-![Airflow Execution](screenshots/Airflow%20execution.jpg)
+![Airflow Execution](Screenshots/Airflow%20execution.jpg)
 
 ### 2. Airflow DAG Graph
 
-![DAG Graph](screenshots/Dag%20Graph.jpg)
+![DAG Graph](Screenshots/Dag%20Graph.jpg)
 
 ### 3. FastAPI Documentation
 
-![FastAPI](screenshots/FastAPI.jpg)
+![FastAPI](Screenshots/FastAPI.jpg)
 
 ### 4. Main Dashboard
 
-![Main Dashboard](screenshots/Main%20Dashboard1.jpg)
+![Main Dashboard](Screenshots/Main%20Dashboard1.jpg)
 
 ### 5. Main Dashboard – Additional View
 
-![Main Dashboard 2](screenshots/Main%20Dashboard2.jpg)
+![Main Dashboard 2](Screenshots/Main%20Dashboard2.jpg)
