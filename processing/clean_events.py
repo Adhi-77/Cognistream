@@ -1,8 +1,6 @@
 import json
 from pathlib import Path
-
 import polars as pl
-
 
 def load_events(raw_dir: Path) -> list[dict]:
     """Load JSON events from every source file."""
@@ -18,9 +16,7 @@ def load_events(raw_dir: Path) -> list[dict]:
 
         print(f"Loaded {len(file_events)} events from {file_path.name}")
         events.extend(file_events)
-
     return events
-
 
 def clean_events(events: list[dict]) -> pl.DataFrame:
     """Standardize fields and remove invalid or duplicate events."""
@@ -44,13 +40,9 @@ def clean_events(events: list[dict]) -> pl.DataFrame:
         "developer_id",
         "timestamp",
     ]
-
-    # Add required columns if a source event is missing one.
     for column in required_columns:
         if column not in df.columns:
             df = df.with_columns(pl.lit(None).alias(column))
-
-    # Standardize required text fields.
     for column in required_columns:
         df = df.with_columns(
             pl.col(column)
@@ -59,11 +51,7 @@ def clean_events(events: list[dict]) -> pl.DataFrame:
             .replace("", None)
             .alias(column)
         )
-
-    # Remove rows without essential identifying information.
     df = df.drop_nulls(subset=required_columns)
-
-    # Parse timestamps. Invalid timestamps become null and are removed.
     df = df.with_columns(
         pl.col("timestamp")
         .str.to_datetime(time_zone="UTC", strict=False)
@@ -71,15 +59,9 @@ def clean_events(events: list[dict]) -> pl.DataFrame:
     )
 
     df = df.drop_nulls(subset=["timestamp"])
-
-    # Keep the first occurrence of each event ID.
     df = df.unique(subset=["event_id"], keep="first", maintain_order=True)
-
-    # Sort events chronologically.
     df = df.sort("timestamp")
-
     return df
-
 
 def main():
     project_root = Path(__file__).resolve().parent.parent

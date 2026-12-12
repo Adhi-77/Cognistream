@@ -63,7 +63,6 @@ def dashboard():
             for row in summary_rows
         ]
 
-        # Platform totals
         source_query = """
         SELECT source, count() AS total
         FROM developer_events
@@ -78,7 +77,6 @@ def dashboard():
             for row in source_rows
         ]
 
-        # Hourly activity
         hourly_query = """
         SELECT
             formatDateTime(
@@ -96,8 +94,6 @@ def dashboard():
             {"hour": row[0], "events": row[1]}
             for row in hourly_rows
         ]
-
-        # Context-switching indicators
         events_query = """
         SELECT developer_id, event_timestamp, source
         FROM developer_events

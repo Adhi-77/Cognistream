@@ -6,7 +6,6 @@ import polars as pl
 
 from processing.clean_events import load_events, clean_events
 
-
 def sample_event(event_id="evt_001", timestamp="2026-12-10T10:00:00Z"):
     return {
         "event_id": event_id,

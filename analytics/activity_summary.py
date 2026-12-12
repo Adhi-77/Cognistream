@@ -3,10 +3,7 @@ import os
 import clickhouse_connect
 from dotenv import load_dotenv
 
-# Load credentials from the project's .env file
 load_dotenv()
-
-# Connect to ClickHouse
 client = clickhouse_connect.get_client(
     host=os.getenv("CLICKHOUSE_HOST", "localhost"),
     port=int(os.getenv("CLICKHOUSE_HTTP_PORT", "8123")),
