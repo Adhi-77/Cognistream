@@ -222,3 +222,36 @@ From the project root:
 ```bash
 python -m pytest -v
 ```
+## 11. Project Screenshots
+
+## 11. Project Screenshots
+
+### 1. Airflow Execution Summary
+
+Displays successful executions of the CogniStream developer events pipeline.
+
+![Airflow Execution](screenshots/airflow_execution.jpg)
+
+### 2. Apache Airflow DAG Workflow
+
+Shows the ingestion tasks, data cleaning, and ClickHouse loading workflow.
+
+![Airflow DAG Graph](screenshots/dag_graph.jpg)
+
+### 3. FastAPI Documentation
+
+Displays the available API endpoints, including health and dashboard analytics.
+
+![FastAPI Documentation](screenshots/api_documentation.jpg)
+
+### 4. CogniStream Main Dashboard
+
+Shows overall developer activity, total events, connected platforms, platform transitions, and hourly activity.
+
+![CogniStream Dashboard](screenshots/main_dashboard1.jpg)
+
+### 5. Developer Activity and Context-Switching Analytics
+
+Displays developer-wise activity, platform coverage, transitions, and rapid context-switching indicators.
+
+![Developer Analytics](screenshots/developer_analytics.jpg)
