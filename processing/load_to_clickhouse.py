@@ -8,7 +8,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Connect to ClickHouse
 client = clickhouse_connect.get_client(
     host=os.getenv("CLICKHOUSE_HOST", "localhost"),
     port=int(os.getenv("CLICKHOUSE_HTTP_PORT", "8123")),
@@ -48,7 +47,6 @@ try:
 
     rows = []
 
-    # Ignore duplicate event IDs within the CSV itself.
     df = df.unique(subset=["event_id"], keep="first")
 
     for row in df.iter_rows(named=True):
@@ -68,7 +66,6 @@ try:
         print("No events found to load.")
 
     else:
-        # Find event IDs already stored in ClickHouse.
         event_ids = [row[0] for row in rows]
 
         result = client.query(
@@ -81,8 +78,6 @@ try:
         )
 
         existing_ids = {record[0] for record in result.result_rows}
-
-        # Only insert events that are not already stored.
         new_rows = [
             row for row in rows
             if row[0] not in existing_ids
