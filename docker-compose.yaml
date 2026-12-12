@@ -1,3 +1,4 @@
+
 services:
   clickhouse:
     image: clickhouse/clickhouse-server:latest
@@ -15,5 +16,62 @@ services:
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     restart: unless-stopped
 
+  postgres:
+    image: postgres:16
+    container_name: cognistream-airflow-postgres
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow_local_password
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    image: cognistream-airflow:latest
+    container_name: cognistream-airflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow_local_password@postgres/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_HTTP_PORT: "8123"
+      CLICKHOUSE_DB: cognistream
+      CLICKHOUSE_USER: cognistream_user
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./ingestion:/opt/airflow/project/ingestion
+      - ./processing:/opt/airflow/project/processing
+      - ./data:/opt/airflow/project/data
+    command: >
+      bash -c "airflow db migrate &&
+      (airflow users create
+      --username admin
+      --password admin
+      --firstname Cogni
+      --lastname Stream
+      --role Admin
+      --email admin@example.com || true) &&
+      airflow scheduler &
+      exec airflow webserver"
+    restart: unless-stopped
+
 volumes:
   clickhouse_data:
+  airflow_postgres_data:
